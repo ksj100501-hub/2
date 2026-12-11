@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAEUNDAE VIBE | 부산 해운대 인터랙티브 감성 가이드</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Pretendard & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        haeundae: {
+                            sky: '#0ea5e9',
+                            deep: '#0369a1',
+                            sand: '#fef3c7',
+                            night: '#090d16',
+                            neon: '#38bdf8',
+                            gold: '#fbbf24'
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 커스텀 스크롤바 및 유틸리티 스타일 */
+        html {
+            font-size: 17px; /* 기본 폰트 크기를 한 단계 상향하여 전반적인 가독성 강화 */
+            transition: font-size 0.25s ease;
+        }
+        html.large-font {
+            font-size: 19.5px; /* '글자 크게' 모드 활성화 시 전체 UI 비율 확대 */
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(14, 165, 233, 0.4);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(14, 165, 233, 0.7);
+        }
+        .glass-card {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-sky-50 text-slate-800 dark:bg-haeundae-night dark:text-slate-100 transition-colors duration-700 selection:bg-sky-500 selection:text-white overflow-x-hidden">
+
+    <!-- 상단 네비게이션 바 -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-card bg-white/85 dark:bg-slate-900/85 border-b border-sky-100 dark:border-slate-800 transition-colors duration-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between gap-2">
+            <!-- 로고 -->
+            <a href="#" class="flex items-center space-x-2.5 group shrink-0">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-500 to-cyan-400 dark:from-indigo-600 dark:to-sky-400 flex items-center justify-center text-white shadow-lg shadow-sky-500/30 group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-water text-xl"></i>
+                </div>
+                <div>
+                    <span class="font-extrabold text-xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-sky-600 to-cyan-600 dark:from-sky-400 dark:to-amber-300">HAEUNDAE</span>
+                    <span class="hidden md:inline-block text-sm font-semibold text-slate-400 ml-1">BUSAN</span>
+                </div>
+            </a>
+
+            <!-- 컨트롤 버튼 그룹 (글자 크기, 파도 ASMR, 낮/밤 테마 전환, 내 여행 코스) -->
+            <div class="flex items-center flex-wrap justify-end gap-2 sm:gap-2.5">
+                <!-- 글자 크기 조절 토글 버튼 -->
+                <button id="font-toggle-btn" onclick="toggleFontSize()" aria-label="글자 크기 조절"
+                    class="flex items-center space-x-1.5 px-3.5 py-2 rounded-full text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 transition-all border border-slate-200/80 dark:border-slate-700 shadow-sm">
+                    <i class="fa-solid fa-text-height text-sky-600 dark:text-sky-400"></i>
+                    <span id="font-size-label">글자: 보통</span>
+                </button>
+
+                <!-- 파도 소리 ASMR 버튼 -->
+                <button id="asmr-toggle-btn" onclick="toggleWaveASMR()" aria-label="파도 소리 ASMR 켜기/끄기"
+                    class="flex items-center space-x-2 px-3.5 py-2 rounded-full text-sm font-bold bg-sky-100/90 hover:bg-sky-200/90 text-sky-800 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-sky-300 transition-all border border-sky-200/60 dark:border-slate-700 shadow-sm">
+                    <i id="asmr-icon" class="fa-solid fa-volume-xmark text-sky-600"></i>
+                    <span class="hidden lg:inline">파도 ASMR</span>
+                    <span id="asmr-visualizer" class="hidden flex items-end space-x-0.5 h-3.5">
+                        <span class="w-0.5 h-2.5 bg-sky-500 animate-bounce"></span>
+                        <span class="w-0.5 h-3.5 bg-cyan-400 animate-pulse"></span>
+                        <span class="w-0.5 h-2 bg-sky-500 animate-bounce"></span>
+                    </span>
+                </button>
+
+                <!-- 낮 / 밤 테마 전환 스위치 -->
+                <button id="theme-toggle-btn" onclick="toggleTheme()" aria-label="낮과 밤 테마 전환"
+                    class="flex items-center space-x-2 px-4 py-2 rounded-full text-sm font-extrabold bg-gradient-to-r from-amber-400 to-orange-400 text-white dark:from-indigo-600 dark:to-purple-600 shadow-md hover:shadow-lg transition-all transform active:scale-95">
+                    <i id="theme-icon" class="fa-solid fa-sun"></i>
+                    <span id="theme-label">낮 바다</span>
+                </button>
+
+                <!-- 내 여행 코스(플래너) 버튼 -->
+                <button onclick="togglePlannerDrawer()" aria-label="내 여행 코스 열기"
+                    class="relative flex items-center space-x-1.5 px-4 py-2 rounded-full text-sm font-extrabold bg-slate-900 text-white dark:bg-sky-500 dark:text-slate-950 hover:opacity-90 transition-all shadow-md">
+                    <i class="fa-solid fa-route"></i>
+                    <span class="hidden sm:inline">내 코스</span>
+                    <span id="planner-badge" class="ml-1 px-2 py-0.5 text-xs rounded-full bg-rose-500 text-white font-black">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 히어로 섹션 (실시간 파도 캔버스 + 해운대 감성 타이틀) -->
+    <section class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 overflow-hidden">
+        <!-- 배경 캔버스 (낮: 에메랄드빛 파도와 햇살 / 밤: 마린시티 불빛 반영과 밤바다) -->
+        <canvas id="wave-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- 왼쪽 소개 영역 -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center space-x-2.5 px-4 py-2 rounded-full text-sm font-bold bg-white/90 dark:bg-slate-800/90 text-sky-700 dark:text-sky-300 shadow-sm border border-sky-200/70 dark:border-slate-700 backdrop-blur-md">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+                        <span id="live-mood-text">☀️ 현재 모드: 눈부신 햇살과 푸른 파도의 해운대 낮</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
+                        파도가 머무는 도시,<br>
+                        <span class="bg-clip-text text-transparent bg-gradient-to-r from-sky-600 via-cyan-500 to-teal-500 dark:from-sky-400 dark:via-amber-300 dark:to-rose-400">
+                            부산 해운대의 모든 순간
+                        </span>
+                    </h1>
+
+                    <p class="text-lg sm:text-xl text-slate-700 dark:text-slate-200 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-medium">
+                        해변열차 스카이캡슐을 타고 달리는 해안 절경부터, 동백섬의 고즈넉한 산책로, 황홀한 마린시티의 야경과 전통시장의 활기까지. 나만의 해운대 여행 코스를 지금 설계해보세요.
+                    </p>
+
+                    <!-- 추천 테마 코스 원클릭 프리셋 버튼 -->
+                    <div class="pt-2 flex flex-wrap justify-center lg:justify-start gap-3">
+                        <button onclick="openCourseWizardModal()" class="px-5 py-3 rounded-2xl text-sm sm:text-base font-extrabold bg-gradient-to-r from-sky-600 to-cyan-500 hover:from-sky-700 hover:to-cyan-600 text-white shadow-lg shadow-sky-500/30 transition-all transform hover:-translate-y-0.5 flex items-center gap-2">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <span>맞춤 해운대 추천 코스 짜기</span>
+                        </button>
+                        <button onclick="applyPresetCourse('healing')" class="px-5 py-3 rounded-2xl text-sm sm:text-base font-bold bg-white/95 dark:bg-slate-800/95 hover:bg-sky-500 hover:text-white dark:hover:bg-sky-500 dark:hover:text-slate-950 text-slate-800 dark:text-slate-100 shadow-sm border border-slate-200/80 dark:border-slate-700 transition-all">
+                            🌿 오션뷰 힐링 코스
+                        </button>
+                        <button onclick="applyPresetCourse('night')" class="px-5 py-3 rounded-2xl text-sm sm:text-base font-bold bg-white/95 dark:bg-slate-800/95 hover:bg-indigo-600 hover:text-white dark:hover:bg-amber-400 dark:hover:text-slate-950 text-slate-800 dark:text-slate-100 shadow-sm border border-slate-200/80 dark:border-slate-700 transition-all">
+                            🌃 마린시티 야경 & 미식
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 오른쪽 해운대 실시간 감성 대시보드 카드 -->
+                <div class="lg:col-span-5">
+                    <div class="glass-card bg-white/85 dark:bg-slate-900/80 rounded-3xl p-6 sm:p-7 shadow-xl border border-white/70 dark:border-slate-800 space-y-5 animate-float">
+                        <div class="flex items-center justify-between border-b border-slate-200/70 dark:border-slate-800 pb-4">
+                            <div>
+                                <p class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">HAEUNDAE LIVE STATUS</p>
+                                <h2 class="text-2xl font-black mt-0.5">해운대 해변 & 마린시티</h2>
+                            </div>
+                            <div class="w-13 h-13 p-2.5 rounded-2xl bg-sky-100 dark:bg-slate-800 flex items-center justify-center text-3xl">
+                                <span id="weather-emoji">🌤️</span>
+                            </div>
+                        </div>
+
+                        <!-- 실시간 감성 지표 그리드 -->
+                        <div class="grid grid-cols-3 gap-3 text-center">
+                            <div class="p-3.5 rounded-2xl bg-sky-50/90 dark:bg-slate-800/80">
+                                <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">해변 수온</p>
+                                <p class="text-lg sm:text-xl font-black text-sky-600 dark:text-sky-400 mt-1">18.5°C</p>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-sky-50/90 dark:bg-slate-800/80">
+                                <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">파도 높이</p>
+                                <p class="text-lg sm:text-xl font-black text-teal-600 dark:text-teal-400 mt-1">0.8m 잔잔</p>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-sky-50/90 dark:bg-slate-800/80">
+                                <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">야경 지수</p>
+                                <p class="text-lg sm:text-xl font-black text-amber-500 mt-1">최고 98%</p>
+                            </div>
+                        </div>
+
+                        <!-- 스카이캡슐 & 해변열차 미니 인터랙티브 프리뷰 -->
+                        <div class="p-4 rounded-2xl bg-gradient-to-r from-sky-500/15 to-cyan-500/15 dark:from-indigo-500/20 dark:to-sky-500/15 border border-sky-200/60 dark:border-slate-700">
+                            <div class="flex items-center justify-between text-sm font-bold mb-2.5">
+                                <span class="text-sky-800 dark:text-sky-300"><i class="fa-solid fa-train-tram mr-1.5"></i>블루라인파크 스카이캡슐</span>
+                                <span class="text-slate-600 dark:text-slate-400">미포 ↔ 청사포</span>
+                            </div>
+                            <div class="relative h-7 bg-slate-200/80 dark:bg-slate-800 rounded-full overflow-hidden flex items-center px-2">
+                                <div id="capsule-progress" class="h-4.5 w-10 rounded-full bg-gradient-to-r from-rose-500 to-amber-400 shadow-sm transition-all duration-1000 flex items-center justify-center text-xs text-white font-bold">
+                                    🚃
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 메인 콘텐츠: 해운대 명소 및 코스 탐색 섹션 -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
+        <!-- 섹션 헤더 및 카테고리 필터 -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-9">
+            <div>
+                <span class="text-sm font-extrabold tracking-widest uppercase text-sky-600 dark:text-sky-400">CURATED SPOTS</span>
+                <h2 class="text-3xl sm:text-4xl font-black mt-1">해운대 대표 명소 & 로컬 스팟</h2>
+            </div>
+
+            <!-- 카테고리 필터 버튼 -->
+            <div id="category-filters" class="flex flex-wrap gap-2.5">
+                <button data-category="all" onclick="filterSpots('all')" class="filter-btn active px-5 py-2.5 rounded-full text-sm sm:text-base font-bold transition-all bg-sky-600 text-white shadow-md">
+                    전체 보기
+                </button>
+                <button data-category="ocean" onclick="filterSpots('ocean')" class="filter-btn px-5 py-2.5 rounded-full text-sm sm:text-base font-bold transition-all bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-sky-100 dark:hover:bg-slate-700">
+                    🌊 바다/액티비티
+                </button>
+                <button data-category="night" onclick="filterSpots('night')" class="filter-btn px-5 py-2.5 rounded-full text-sm sm:text-base font-bold transition-all bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-sky-100 dark:hover:bg-slate-700">
+                    ✨ 야경/드라이브
+                </button>
+                <button data-category="food" onclick="filterSpots('food')" class="filter-btn px-5 py-2.5 rounded-full text-sm sm:text-base font-bold transition-all bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-sky-100 dark:hover:bg-slate-700">
+                    🍢 로컬 맛집/시장
+                </button>
+                <button data-category="walk" onclick="filterSpots('walk')" class="filter-btn px-5 py-2.5 rounded-full text-sm sm:text-base font-bold transition-all bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-sky-100 dark:hover:bg-slate-700">
+                    🌲 산책/힐링
+                </button>
+            </div>
+        </div>
+
+        <!-- 명소 카드 그리드 -->
+        <div id="spots-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            <!-- 자바스크립트에서 동적으로 렌더링됩니다 -->
+        </div>
+    </main>
+
+    <!-- 나만의 해운대 여행 코스 슬라이드 드로어 (모달/사이드바) -->
+    <div id="planner-backdrop" onclick="togglePlannerDrawer()" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+    <aside id="planner-drawer" class="fixed top-0 right-0 h-full w-full max-w-lg bg-white dark:bg-slate-900 z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col border-l border-slate-200 dark:border-slate-800">
+        <!-- 드로어 헤더 -->
+        <div class="p-6 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+            <div>
+                <h3 class="text-2xl font-black flex items-center gap-2">
+                    <i class="fa-solid fa-map-location-dot text-sky-500"></i>
+                    <span>나만의 해운대 여행 코스</span>
+                </h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">원하는 명소를 담아 동선과 예상 소요 시간을 확인하세요.</p>
+            </div>
+            <button onclick="togglePlannerDrawer()" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 hover:text-slate-900 dark:hover:text-white transition-colors text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- 요약 통계 바 -->
+        <div class="px-6 py-4 bg-sky-50 dark:bg-slate-800/70 border-b border-sky-100 dark:border-slate-800 flex items-center justify-between text-sm sm:text-base font-bold">
+            <span class="text-slate-700 dark:text-slate-200">선택한 장소: <strong id="summary-count" class="text-sky-600 dark:text-sky-400">0곳</strong></span>
+            <span class="text-slate-700 dark:text-slate-200">총 예상 소요: <strong id="summary-duration" class="text-teal-600 dark:text-teal-400">0시간</strong></span>
+        </div>
+
+        <!-- 담긴 코스 리스트 -->
+        <div id="planner-list" class="flex-1 overflow-y-auto p-6 space-y-3.5">
+            <!-- 동적 렌더링 -->
+        </div>
+
+        <!-- 드로어 하단 액션 버튼 -->
+        <div class="p-6 border-t border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-900/95 space-y-3">
+            <button onclick="copyItineraryToClipboard()" class="w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-sky-500 to-cyan-500 hover:from-sky-600 hover:to-cyan-600 text-white font-extrabold text-base shadow-lg shadow-sky-500/25 transition-all flex items-center justify-center gap-2">
+                <i class="fa-regular fa-copy"></i>
+                <span>여행 일정 텍스트 복사하기</span>
+            </button>
+            <button onclick="clearPlanner()" class="w-full py-3 px-4 rounded-xl bg-slate-200/80 dark:bg-slate-800 hover:bg-rose-100 hover:text-rose-600 dark:hover:bg-rose-950/50 dark:hover:text-rose-400 text-slate-700 dark:text-slate-300 font-bold text-sm transition-colors">
+                전체 코스 비우기
+            </button>
+        </div>
+    </aside>
+
+    <!-- 명소 상세 정보 및 큰 사진 라이트박스 모달 -->
+    <div id="detail-modal" onclick="if(event.target === this) closeDetailModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-slate-950/80 backdrop-blur-md overflow-y-auto">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800 transform transition-all my-auto">
+            <div id="modal-content">
+                <!-- 동적 상세 내용 및 큰 사진 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 맞춤 해운대 추천 코스 짜기 모달 -->
+    <div id="wizard-modal" onclick="if(event.target === this) closeCourseWizardModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-slate-950/80 backdrop-blur-md overflow-y-auto">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800 transform transition-all my-auto">
+            <!-- 헤더 -->
+            <div class="p-6 sm:p-7 bg-gradient-to-r from-sky-600 to-cyan-500 text-white flex items-center justify-between">
+                <div>
+                    <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-white/20 backdrop-blur-md mb-1.5">SMART ROUTE BUILDER</span>
+                    <h3 class="text-2xl sm:text-3xl font-black flex items-center gap-2">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>나만의 해운대 추천 코스 짜기</span>
+                    </h3>
+                </div>
+                <button onclick="closeCourseWizardModal()" aria-label="닫기" class="w-10 h-10 rounded-full bg-black/25 hover:bg-black/45 flex items-center justify-center text-white text-lg transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- 선택 옵션 영역 -->
+            <div class="p-6 sm:p-7 space-y-6">
+                <!-- 1. 동행 유형 -->
+                <div class="space-y-2.5">
+                    <label class="block text-sm sm:text-base font-extrabold text-slate-800 dark:text-slate-100">1. 누구와 함께 떠나시나요?</label>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="wizard-companion-group">
+                        <button type="button" data-val="couple" onclick="selectWizardOption('companion', 'couple')" class="wizard-opt-companion active p-3 rounded-2xl border-2 border-sky-500 bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300 font-bold text-sm text-center transition-all">
+                            💑 연인/데이트
+                        </button>
+                        <button type="button" data-val="family" onclick="selectWizardOption('companion', 'family')" class="wizard-opt-companion p-3 rounded-2xl border-2 border-slate-200 dark:border-slate-700 font-bold text-sm text-center hover:border-sky-400 transition-all">
+                            👨‍👩‍👧‍👦 가족/부모님
+                        </button>
+                        <button type="button" data-val="friends" onclick="selectWizardOption('companion', 'friends')" class="wizard-opt-companion p-3 rounded-2xl border-2 border-slate-200 dark:border-slate-700 font-bold text-sm text-center hover:border-sky-400 transition-all">
+                            👯 친구/우정
+                        </button>
+                        <button type="button" data-val="solo" onclick="selectWizardOption('companion', 'solo')" class="wizard-opt-companion p-3 rounded-2xl border-2 border-slate-200 dark:border-slate-700 font-bold text-sm text-center hover:border-sky-400 transition-all">
+                            🎧 혼자 힐링
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2. 여행 시간대 -->
+                <div class="space-y-2.5">
+                    <label class="block text-sm sm:text-base font-extrabold text-slate-800 dark:text-slate-100">2. 선호하는 여행 시간대를 선택하세요</label>
+                    <div class="grid grid-cols-3 gap-2.5" id="wizard-time-group">
+                        <button type="button" data-val="day" onclick="selectWizardOption('time', 'day')" class="wizard-opt-time active p-3 rounded-2xl border-2 border-sky-500 bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300 font-bold text-sm text-center transition-all">
+                            ☀️ 오전~낮 반나절
+                        </button>
+                        <button type="button" data-val="sunset" onclick="selectWizardOption('time', 'sunset')" class="wizard-opt-time p-3 rounded-2xl border-2 border-slate-200 dark:border-slate-700 font-bold text-sm text-center hover:border-sky-400 transition-all">
+                            🌅 오후~일몰·야경
+                        </button>
+                        <button type="button" data-val="fullday" onclick="selectWizardOption('time', 'fullday')" class="wizard-opt-time p-3 rounded-2xl border-2 border-slate-200 dark:border-slate-700 font-bold text-sm text-center hover:border-sky-400 transition-all">
+                            🗓️ 하루 알찬 풀코스
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3. 핵심 테마 -->
+                <div class="space-y-2.5">
+                    <label class="block text-sm sm:text-base font-extrabold text-slate-800 dark:text-slate-100">3. 가장 기대되는 해운대 테마는?</label>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="wizard-theme-group">
+                        <button type="button" data-val="ocean" onclick="selectWizardOption('theme', 'ocean')" class="wizard-opt-theme active p-3 rounded-2xl border-2 border-sky-500 bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300 font-bold text-sm text-center transition-all">
+                            🌊 오션뷰/캡슐
+                        </button>
+                        <button type="button" data-val="night" onclick="selectWizardOption('theme', 'night')" class="wizard-opt-theme p-3 rounded-2xl border-2 border-slate-200 dark:border-slate-700 font-bold text-sm text-center hover:border-sky-400 transition-all">
+                            🌃 야경/인생샷
+                        </button>
+                        <button type="button" data-val="food" onclick="selectWizardOption('theme', 'food')" class="wizard-opt-theme p-3 rounded-2xl border-2 border-slate-200 dark:border-slate-700 font-bold text-sm text-center hover:border-sky-400 transition-all">
+                            🍢 로컬 맛집/시장
+                        </button>
+                        <button type="button" data-val="walk" onclick="selectWizardOption('theme', 'walk')" class="wizard-opt-theme p-3 rounded-2xl border-2 border-slate-200 dark:border-slate-700 font-bold text-sm text-center hover:border-sky-400 transition-all">
+                            🌲 숲길/여유산책
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 추천 코스 미리보기 결과 박스 -->
+                <div id="wizard-preview-box" class="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 space-y-3">
+                    <!-- 자바스크립트로 실시간 추천 타임라인 렌더링 -->
+                </div>
+
+                <!-- 하단 버튼 -->
+                <div class="flex gap-3 pt-1">
+                    <button type="button" onclick="closeCourseWizardModal()" class="w-1/3 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold text-sm sm:text-base transition-colors">
+                        취소
+                    </button>
+                    <button type="button" onclick="applyWizardCourse()" class="w-2/3 py-3.5 rounded-2xl bg-gradient-to-r from-sky-600 to-cyan-500 hover:from-sky-700 hover:to-cyan-600 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-sky-500/25 transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-check-double"></i>
+                        <span>이 추천 코스를 내 일정에 담기</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 커스텀 토스트 메시지 컨테이너 (alert 대체) -->
+    <div id="toast-container" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50 flex flex-col items-center space-y-2 pointer-events-none"></div>
+
+    <!-- 푸터 -->
+    <footer class="border-t border-slate-200/70 dark:border-slate-800 py-10 bg-white/60 dark:bg-slate-950/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-600 dark:text-slate-400">
+            <div class="flex items-center space-x-2">
+                <i class="fa-solid fa-water text-sky-500"></i>
+                <span class="font-extrabold text-slate-800 dark:text-slate-200">HAEUNDAE VIBE</span>
+                <span>• 부산 해운대 인터랙티브 여행 가이드</span>
+            </div>
+            <p>낮의 푸른 파도와 밤의 마린시티 불빛을 경험하세요.</p>
+        </div>
+    </footer>
+
+    <script>
+        /**
+         * 1. 해운대 대표 명소 데이터 정의 (실제 위키미디어 공용에 존재하는 부산 해운대 현장 사진 URL 적용)
+         */
+        const HAEUNDAE_SPOTS = [
+            {
+                id: 'haeundae-beach',
+                title: '해운대 해수욕장 & 백사장',
+                category: 'ocean',
+                categoryLabel: '바다/액티비티',
+                bestTime: '낮 & 밤 모두',
+                duration: 1.5,
+                badge: '대표 랜드마크',
+                icon: '🏖️',
+                gradient: 'from-sky-400 to-cyan-500',
+                imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Haeundae_Beach_in_Busan.jpg?width=1200',
+                imageCaption: '넓은 백사장과 푸른 파도, 해안 스카이라인이 어우러진 실제 부산 해운대 해수욕장 전경',
+                description: '드넓은 백사장과 에메랄드빛 파도가 어우러진 대한민국 대표 해변. 낮에는 해수욕과 패들보드를, 밤에는 버스킹과 파도 소리를 즐길 수 있습니다.',
+                highlight: '추천 포인트: 해변 산책로 맨발 걷기 & 동백섬 방면 석양 감상',
+                location: '부산 해운대구 우동'
+            },
+            {
+                id: 'blueline-park',
+                title: '해운대 블루라인파크 (스카이캡슐)',
+                category: 'ocean',
+                categoryLabel: '바다/액티비티',
+                bestTime: '오후 4시~일몰',
+                duration: 1.5,
+                badge: '인기 1위 코스',
+                icon: '🚃',
+                gradient: 'from-rose-400 to-amber-500',
+                imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sky_Capsule_train_at_Haeundae_Blueline_Park,_Busan.jpg?width=1200',
+                imageCaption: '미포에서 청사포까지 푸른 바다 위 공중 레일을 달리는 해운대 블루라인파크 스카이캡슐',
+                description: '미포에서 청사포, 송정까지 이어지는 해안 절경을 7~10m 공중 레일 위 알록달록한 스카이캡슐과 해변열차를 타고 감상하는 낭만 코스입니다.',
+                highlight: '추천 포인트: 미포 → 청사포 방향 스카이캡슐 탑승 후 청사포 다릿돌전망대 연계',
+                location: '부산 해운대구 달맞이길62번길 13'
+            },
+            {
+                id: 'marine-city',
+                title: '마린시티 & 더베이101 야경',
+                category: 'night',
+                categoryLabel: '야경/드라이브',
+                bestTime: '일몰 후 밤',
+                duration: 1.5,
+                badge: '홍콩 부럽지 않은 야경',
+                icon: '🌃',
+                gradient: 'from-indigo-600 to-purple-600',
+                imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Skyline_of_Busan_Including_Gwangan_Bridge,_Marine_City_and_LCT_Skyscrapers.jpg?width=1200',
+                imageCaption: '바다 수면 위로 광안대교와 마린시티, 엘시티 마천루가 펼쳐진 실제 부산 해운대 해안 전경',
+                description: '초고층 마천루의 화려한 불빛이 잔잔한 바다 수면 위에 데칼코마니처럼 비치는 해운대 야경의 정수입니다. 광안대교 뷰까지 한눈에 담깁니다.',
+                highlight: '추천 포인트: 영화의 거리 산책로 및 더베이101 수변 반영 포토존',
+                location: '부산 해운대구 마린시티1로'
+            },
+            {
+                id: 'dongbaek-island',
+                title: '동백섬 & 누리마루 APEC하우스',
+                category: 'walk',
+                categoryLabel: '산책/힐링',
+                bestTime: '오전 & 늦은 오후',
+                duration: 1.0,
+                badge: '해안 숲길 힐링',
+                icon: '🌲',
+                gradient: 'from-emerald-500 to-teal-600',
+                imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Nurimaru_APEC_House_20200522_009.jpg?width=1200',
+                imageCaption: '동백섬 해안 절벽과 소나무 숲 사이에 자리한 누리마루 APEC하우스 실제 전경',
+                description: '울창한 동백나무와 소나무 숲길 사이로 해안 절벽 데크 산책로가 이어집니다. 광안대교와 오륙도, 해운대 해변을 동시에 조망할 수 있습니다.',
+                highlight: '추천 포인트: 최치원 선생 동상, 인어상, 누리마루 전망대 순환 산책',
+                location: '부산 해운대구 동백로 116'
+            },
+            {
+                id: 'traditional-market',
+                title: '해운대 전통시장 & 구남로 먹거리',
+                category: 'food',
+                categoryLabel: '로컬 맛집/시장',
+                bestTime: '점심 & 저녁',
+                duration: 1.5,
+                badge: '부산 로컬 미식',
+                icon: '🍢',
+                gradient: 'from-amber-500 to-orange-600',
+                imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Haeundae_Beach_(Busan,_Korea).jpg?width=1200',
+                imageCaption: '밤이 되면 활기찬 먹거리와 불빛으로 가득 차는 해운대 해수욕장 및 구남로 일대 야경',
+                description: '바삭한 상국이네 떡볶이, 고소한 씨앗호떡, 꼼장어 구이, 돼지국밥까지 부산의 정겨운 인심과 다채로운 길거리 음식이 가득한 미식 골목입니다.',
+                highlight: '추천 포인트: 해수욕장 입구 구남로 광장에서 바로 연결되는 활기찬 먹자골목',
+                location: '부산 해운대구 구남로41번길 22-1'
+            },
+            {
+                id: 'dalmaji-hill',
+                title: '달맞이길 & 문탠로드 드라이브',
+                category: 'night',
+                categoryLabel: '야경/드라이브',
+                bestTime: '늦은 오후 & 밤',
+                duration: 1.5,
+                badge: '감성 카페 & 갤러리',
+                icon: '🌙',
+                gradient: 'from-slate-700 to-sky-800',
+                imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/View_of_Dalmaji_Hill_in_Haeundae_District.jpg?width=1200',
+                imageCaption: '해운대 해변 동쪽 언덕에서 푸른 바다와 해안선을 내려다보는 실제 달맞이길 풍경',
+                description: '푸른 바다와 울창한 송림이 어우러진 굽이굽이 언덕길. 감각적인 오션뷰 카페와 갤러리들이 모여 있으며, 달빛 아래 걷는 문탠로드가 매력적입니다.',
+                highlight: '추천 포인트: 해월정 정자에서 바라보는 대한팔경의 월출 풍경',
+                location: '부산 해운대구 달맞이길'
+            },
+            {
+                id: 'songjeong-surfing',
+                title: '송정 해수욕장 & 죽도공원 서핑',
+                category: 'ocean',
+                categoryLabel: '바다/액티비티',
+                bestTime: '오전 ~ 오후',
+                duration: 2.0,
+                badge: '사계절 서핑 성지',
+                icon: '🏄‍♂️',
+                gradient: 'from-cyan-500 to-blue-600',
+                imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/View_of_Eastern_Haeundae,_Including_Dalmaji_Hill.jpg?width=1200',
+                imageCaption: '달맞이길 너머 송정 방면으로 이어지는 동부산 해안선 실제 전경',
+                description: '수심이 완만하고 파도가 일정해 초보자부터 마니아까지 사계절 내내 서핑을 즐기는 해변입니다. 이국적인 서핑 숍과 오션뷰 브런치 카페가 가득합니다.',
+                highlight: '추천 포인트: 서핑 원데이 클래스 체험 후 죽도공원 송일정 일몰 감상',
+                location: '부산 해운대구 송정해변로 62'
+            },
+            {
+                id: 'cheongsapo-village',
+                title: '청사포 쌍둥이등대 & 조개구이',
+                category: 'food',
+                categoryLabel: '로컬 맛집/시장',
+                bestTime: '일몰 & 저녁',
+                duration: 2.0,
+                badge: '어촌 감성 & 미식',
+                icon: '🐚',
+                gradient: 'from-teal-500 to-emerald-600',
+                imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Cheongsapo.jpg?width=1200',
+                imageCaption: '붉은 등대와 하얀 등대가 마주 보고 서 있는 실제 부산 해운대 청사포 포구 전경',
+                description: '빨간 등대와 하얀 등대가 마주 보고 선 아담한 포구 마을. 파도 소리를 들으며 신선한 가리비·장어구이를 맛보는 해운대 대표 미식 코스입니다.',
+                highlight: '추천 포인트: 다릿돌전망대 스카이워크 체험 후 해변가 조개구이 저녁 식사',
+                location: '부산 해운대구 청사포로'
+            },
+            {
+                id: 'busan-x-the-sky',
+                title: '엑스더스카이 & 엘시티 해변 산책',
+                category: 'walk',
+                categoryLabel: '산책/힐링',
+                bestTime: '오후 5시~밤',
+                duration: 1.5,
+                badge: '100층 파노라마 뷰',
+                icon: '🏙️',
+                gradient: 'from-sky-600 to-indigo-700',
+                imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Haeundae_Beach_20200522_005.jpg?width=1200',
+                imageCaption: '해운대 백사장 동쪽 끝에 우뚝 솟은 엘시티와 부산 엑스더스카이 실제 전경',
+                description: '해운대 백사장 동쪽 끝에 우뚝 솟은 100층 전망대에서 부산 앞바다와 광안대교, 해운대 도심 전체를 360도 파노라마로 내려다볼 수 있습니다.',
+                highlight: '추천 포인트: 세계에서 가장 높은 스타벅스에서 즐기는 오션뷰 커피 타임',
+                location: '부산 해운대구 달맞이길 30'
+            }
+        ];
+
+        // 상태 관리 변수
+        let currentCategory = 'all';
+        let myCourseIds = JSON.parse(localStorage.getItem('haeundae_course_ids') || '[]');
+        let isNightMode = false;
+        let isLargeFont = localStorage.getItem('haeundae_large_font') === 'true';
+
+        /**
+         * 1-1. 전체 글자 크기 토글 기능 (보통 / 크게)
+         */
+        function applyFontSizeState() {
+            const htmlEl = document.documentElement;
+            const label = document.getElementById('font-size-label');
+            if (isLargeFont) {
+                htmlEl.classList.add('large-font');
+                if (label) label.textContent = '글자: 크게';
+            } else {
+                htmlEl.classList.remove('large-font');
+                if (label) label.textContent = '글자: 보통';
+            }
+        }
+
+        function toggleFontSize() {
+            isLargeFont = !isLargeFont;
+            localStorage.setItem('haeundae_large_font', isLargeFont);
+            applyFontSizeState();
+            showToast(isLargeFont ? '🔍 큰 글씨 모드가 적용되었습니다.' : '🔡 기본 글씨 크기로 전환되었습니다.');
+        }
+
+        /**
+         * 이미지 로딩 실패 시 그라데이션 + SVG 일러스트 자동 폴백 처리 함수
+         */
+        function handleImageFallback(imgEl, iconEmoji, titleText) {
+            const parent = imgEl.parentElement;
+            if (!parent) return;
+            imgEl.style.display = 'none';
+            const fallbackDiv = document.createElement('div');
+            fallbackDiv.className = 'w-full h-full flex flex-col items-center justify-center text-white p-4 select-none';
+            fallbackDiv.innerHTML = `
+                <svg class="w-16 h-16 mb-2 opacity-90" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="32" cy="32" r="28" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 4"/>
+                    <path d="M12 40C18 35 24 45 32 40C40 35 46 45 52 40" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M16 48C21 44 26 51 32 48C38 44 43 51 48 48" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+                <span class="text-3xl mb-1">${iconEmoji}</span>
+                <span class="text-xs font-bold tracking-wide opacity-90 text-center">${titleText}</span>
+            `;
+            parent.insertBefore(fallbackDiv, parent.firstChild);
+        }
+
+        /**
+         * 2. Web Audio API를 활용한 실시간 파도 소리 ASMR 합성기
+         */
+        let audioCtx = null;
+        let isAsmrPlaying = false;
+        let masterGainNode = null;
+        let lfoOscillator = null;
+
+        function toggleWaveASMR() {
+            const icon = document.getElementById('asmr-icon');
+            const visualizer = document.getElementById('asmr-visualizer');
+
+            try {
+                if (!audioCtx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContext();
+
+                    // 2초 분량의 핑크/화이트 노이즈 버퍼 생성
+                    const bufferSize = audioCtx.sampleRate * 2;
+                    const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                    const output = noiseBuffer.getChannelData(0);
+                    let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+                    for (let i = 0; i < bufferSize; i++) {
+                        const white = Math.random() * 2 - 1;
+                        b0 = 0.99886 * b0 + white * 0.0555179;
+                        b1 = 0.99332 * b1 + white * 0.0750759;
+                        b2 = 0.96900 * b2 + white * 0.1538520;
+                        b3 = 0.86650 * b3 + white * 0.3104856;
+                        b4 = 0.55000 * b4 + white * 0.5329522;
+                        b5 = -0.7616 * b5 - white * 0.0168980;
+                        output[i] = b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362;
+                        output[i] *= 0.04;
+                        b6 = white * 0.115926;
+                    }
+
+                    const whiteNoise = audioCtx.createBufferSource();
+                    whiteNoise.buffer = noiseBuffer;
+                    whiteNoise.loop = true;
+
+                    // 로우패스 필터로 파도가 밀려오고 부서지는 소리 표현
+                    const filter = audioCtx.createBiquadFilter();
+                    filter.type = 'lowpass';
+                    filter.frequency.value = 380;
+
+                    // 파도 주기 LFO (약 8초 주기로 파도가 밀려왔다 빠짐)
+                    const waveGain = audioCtx.createGain();
+                    waveGain.gain.value = 0.35;
+
+                    lfoOscillator = audioCtx.createOscillator();
+                    lfoOscillator.type = 'sine';
+                    lfoOscillator.frequency.value = 0.12; // 8.3초 주기
+
+                    const lfoGain = audioCtx.createGain();
+                    lfoGain.gain.value = 0.25;
+
+                    const filterLfoGain = audioCtx.createGain();
+                    filterLfoGain.gain.value = 260;
+
+                    lfoOscillator.connect(lfoGain);
+                    lfoGain.connect(waveGain.gain);
+
+                    lfoOscillator.connect(filterLfoGain);
+                    filterLfoGain.connect(filter.frequency);
+
+                    masterGainNode = audioCtx.createGain();
+                    masterGainNode.gain.value = 0.001;
+
+                    whiteNoise.connect(filter);
+                    filter.connect(waveGain);
+                    waveGain.connect(masterGainNode);
+                    masterGainNode.connect(audioCtx.destination);
+
+                    whiteNoise.start(0);
+                    lfoOscillator.start(0);
+                }
+
+                if (!isAsmrPlaying) {
+                    if (audioCtx.state === 'suspended') {
+                        audioCtx.resume();
+                    }
+                    masterGainNode.gain.setTargetAtTime(0.6, audioCtx.currentTime, 0.8);
+                    isAsmrPlaying = true;
+                    icon.className = 'fa-solid fa-volume-high text-sky-500 animate-pulse';
+                    visualizer.classList.remove('hidden');
+                    showToast('🌊 해운대 파도 소리 ASMR이 시작되었습니다.');
+                } else {
+                    masterGainNode.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.4);
+                    isAsmrPlaying = false;
+                    icon.className = 'fa-solid fa-volume-xmark text-slate-400';
+                    visualizer.classList.add('hidden');
+                    showToast('🔇 파도 소리 ASMR이 일시정지되었습니다.');
+                }
+            } catch (err) {
+                console.error('Web Audio API Error:', err);
+                showToast('브라우저 오디오 재생 권한을 확인해주세요.');
+            }
+        }
+
+        /**
+         * 3. 낮(푸른 바다) & 밤(마린시티 야경) 테마 전환 로직
+         */
+        function toggleTheme() {
+            const htmlEl = document.documentElement;
+            isNightMode = !isNightMode;
+
+            const themeIcon = document.getElementById('theme-icon');
+            const themeLabel = document.getElementById('theme-label');
+            const liveMoodText = document.getElementById('live-mood-text');
+            const weatherEmoji = document.getElementById('weather-emoji');
+
+            if (isNightMode) {
+                htmlEl.classList.add('dark');
+                themeIcon.className = 'fa-solid fa-moon';
+                themeLabel.textContent = '밤 야경';
+                liveMoodText.textContent = '✨ 현재 모드: 마린시티 마천루와 광안대교 불빛의 해운대 밤';
+                weatherEmoji.textContent = '🌙';
+                showToast('🌃 해운대 밤 야경 모드로 전환되었습니다.');
+            } else {
+                htmlEl.classList.remove('dark');
+                themeIcon.className = 'fa-solid fa-sun';
+                themeLabel.textContent = '낮 바다';
+                liveMoodText.textContent = '☀️ 현재 모드: 눈부신 햇살과 푸른 파도의 해운대 낮';
+                weatherEmoji.textContent = '🌤️';
+                showToast('☀️ 눈부신 해운대 낮 바다 모드로 전환되었습니다.');
+            }
+        }
+
+        /**
+         * 4. 히어로 섹션 실시간 파도 및 마린시티 야경 반영 캔버스 애니메이션
+         */
+        function initWaveCanvas() {
+            const canvas = document.getElementById('wave-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let width, height;
+            let phase = 0;
+
+            function resize() {
+                width = canvas.width = canvas.parentElement.offsetWidth;
+                height = canvas.height = canvas.parentElement.offsetHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            function draw() {
+                ctx.clearRect(0, 0, width, height);
+                phase += 0.018;
+
+                // 밤 모드일 때 은은한 마린시티 불빛 보케 효과 추가
+                if (isNightMode) {
+                    const lights = [
+                        { x: width * 0.15, y: height * 0.25, r: 90, color: 'rgba(56, 189, 248, 0.08)' },
+                        { x: width * 0.82, y: height * 0.2, r: 120, color: 'rgba(251, 191, 36, 0.08)' },
+                        { x: width * 0.65, y: height * 0.45, r: 100, color: 'rgba(129, 140, 248, 0.09)' }
+                    ];
+                    lights.forEach(l => {
+                        const grad = ctx.createRadialGradient(l.x, l.y, 5, l.x, l.y, l.r);
+                        grad.addColorStop(0, l.color);
+                        grad.addColorStop(1, 'transparent');
+                        ctx.fillStyle = grad;
+                        ctx.beginPath();
+                        ctx.arc(l.x, l.y, l.r, 0, Math.PI * 2);
+                        ctx.fill();
+                    });
+                }
+
+                // 3중 레이어 파도 그리기
+                const waveConfigs = isNightMode
+                    ? [
+                        { amp: 18, freq: 0.008, speed: 1.0, yBase: height * 0.78, color: 'rgba(14, 165, 233, 0.12)' },
+                        { amp: 24, freq: 0.006, speed: 0.7, yBase: height * 0.83, color: 'rgba(56, 189, 248, 0.16)' },
+                        { amp: 14, freq: 0.011, speed: 1.3, yBase: height * 0.88, color: 'rgba(251, 191, 36, 0.09)' }
+                    ]
+                    : [
+                        { amp: 20, freq: 0.008, speed: 1.0, yBase: height * 0.76, color: 'rgba(14, 165, 233, 0.14)' },
+                        { amp: 26, freq: 0.006, speed: 0.7, yBase: height * 0.82, color: 'rgba(6, 182, 212, 0.18)' },
+                        { amp: 15, freq: 0.011, speed: 1.3, yBase: height * 0.88, color: 'rgba(20, 184, 166, 0.15)' }
+                    ];
+
+                waveConfigs.forEach(w => {
+                    ctx.beginPath();
+                    ctx.moveTo(0, height);
+                    for (let x = 0; x <= width; x += 10) {
+                        const y = w.yBase + Math.sin(x * w.freq + phase * w.speed) * w.amp;
+                        ctx.lineTo(x, y);
+                    }
+                    ctx.lineTo(width, height);
+                    ctx.closePath();
+                    ctx.fillStyle = w.color;
+                    ctx.fill();
+                });
+
+                requestAnimationFrame(draw);
+            }
+            draw();
+        }
+
+        /**
+         * 5. 명소 카드 렌더링 및 필터링 (16:9 고화질 사진 + 확대된 가독성 폰트 적용)
+         */
+        function renderSpots() {
+            const grid = document.getElementById('spots-grid');
+            const filtered = currentCategory === 'all'
+                ? HAEUNDAE_SPOTS
+                : HAEUNDAE_SPOTS.filter(s => s.category === currentCategory);
+
+            grid.innerHTML = filtered.map(spot => {
+                const isAdded = myCourseIds.includes(spot.id);
+                return `
+                <article class="group bg-white dark:bg-slate-900/95 rounded-3xl overflow-hidden border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <!-- 상단 16:9 고화질 장소 사진 영역 (클릭 시 라이트박스/상세 모달 열림) -->
+                        <div onclick="openDetailModal('${spot.id}')" role="button" tabindex="0" aria-label="${spot.title} 큰 사진 및 상세 정보 보기"
+                            class="relative aspect-video w-full bg-gradient-to-br ${spot.gradient} overflow-hidden cursor-pointer">
+                            <img src="${spot.imageUrl}" alt="${spot.title}" loading="lazy"
+                                onerror="handleImageFallback(this, '${spot.icon}', '${spot.title}')"
+                                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                            
+                            <!-- 상단/하단 가독성 보강용 은은한 오버레이 -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-slate-950/30 pointer-events-none"></div>
+
+                            <!-- 상단 배지 & 소요시간 -->
+                            <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between z-10 pointer-events-none">
+                                <span class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-black/50 text-white backdrop-blur-md border border-white/15">
+                                    ${spot.badge}
+                                </span>
+                                <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/90 text-slate-900 shadow-sm">
+                                    ⏱️ 약 ${spot.duration}시간
+                                </span>
+                            </div>
+
+                            <!-- 하단 카테고리 & 사진 크게 보기 힌트 -->
+                            <div class="absolute bottom-3.5 left-4 right-4 flex items-end justify-between z-10 text-white pointer-events-none">
+                                <div>
+                                    <span class="inline-block text-xs font-bold text-sky-300 drop-shadow">${spot.categoryLabel}</span>
+                                    <h3 class="text-xl sm:text-2xl font-black tracking-tight leading-snug drop-shadow-md">${spot.title}</h3>
+                                </div>
+                                <span class="w-9 h-9 rounded-full bg-white/25 backdrop-blur-md flex items-center justify-center text-white text-sm group-hover:bg-sky-500 transition-colors shrink-0 ml-2" title="큰 사진 보기">
+                                    <i class="fa-solid fa-expand"></i>
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- 본문 설명 영역 (한 단계 키운 폰트 사이즈) -->
+                        <div class="p-6 space-y-4">
+                            <div class="flex items-center justify-between text-sm text-slate-600 dark:text-slate-300">
+                                <span><i class="fa-regular fa-clock mr-1.5 text-sky-500"></i>추천 시간: <strong class="text-slate-800 dark:text-white">${spot.bestTime}</strong></span>
+                                <span class="text-2xl select-none">${spot.icon}</span>
+                            </div>
+                            <p class="text-base text-slate-700 dark:text-slate-200 leading-relaxed">
+                                ${spot.description}
+                            </p>
+                            <div class="p-4 rounded-2xl bg-sky-50/90 dark:bg-slate-800/85 text-sm text-sky-900 dark:text-sky-200 font-semibold leading-snug border border-sky-100 dark:border-slate-700">
+                                💡 ${spot.highlight}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 하단 액션 버튼 영역 -->
+                    <div class="px-6 pb-6 pt-1 flex items-center gap-3">
+                        <button onclick="openDetailModal('${spot.id}')"
+                            class="flex-1 py-3 px-4 rounded-2xl text-sm sm:text-base font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 transition-colors">
+                            큰 사진 · 상세
+                        </button>
+                        <button onclick="toggleSpotInCourse('${spot.id}')"
+                            class="flex-1 py-3 px-4 rounded-2xl text-sm sm:text-base font-extrabold transition-all flex items-center justify-center gap-2 ${
+                                isAdded
+                                    ? 'bg-emerald-500 text-white shadow-md shadow-emerald-500/20'
+                                    : 'bg-sky-600 hover:bg-sky-700 text-white shadow-md shadow-sky-600/20'
+                            }">
+                            <i class="fa-solid ${isAdded ? 'fa-check' : 'fa-plus'}"></i>
+                            <span>${isAdded ? '코스에 담김' : '내 코스 담기'}</span>
+                        </button>
+                    </div>
+                </article>
+                `;
+            }).join('');
+        }
+
+        function filterSpots(category) {
+            currentCategory = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.category === category) {
+                    btn.className = 'filter-btn active px-5 py-2.5 rounded-full text-sm sm:text-base font-bold transition-all bg-sky-600 text-white shadow-md';
+                } else {
+                    btn.className = 'filter-btn px-5 py-2.5 rounded-full text-sm sm:text-base font-bold transition-all bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-sky-100 dark:hover:bg-slate-700';
+                }
+            });
+            renderSpots();
+        }
+
+        /**
+         * 6. 나만의 해운대 여행 코스 플래너 로직
+         */
+        function saveCourse() {
+            localStorage.setItem('haeundae_course_ids', JSON.stringify(myCourseIds));
+            updatePlannerUI();
+            renderSpots();
+        }
+
+        function toggleSpotInCourse(spotId) {
+            const spot = HAEUNDAE_SPOTS.find(s => s.id === spotId);
+            if (!spot) return;
+
+            const idx = myCourseIds.indexOf(spotId);
+            if (idx === -1) {
+                myCourseIds.push(spotId);
+                showToast(`✅ '${spot.title}' 코스에 추가되었습니다!`);
+            } else {
+                myCourseIds.splice(idx, 1);
+                showToast(`🗑️ '${spot.title}' 코스에서 제외되었습니다.`);
+            }
+            saveCourse();
+        }
+
+        function applyPresetCourse(presetType) {
+            const presets = {
+                healing: ['dongbaek-island', 'haeundae-beach', 'blueline-park', 'busan-x-the-sky'],
+                night: ['dalmaji-hill', 'traditional-market', 'marine-city'],
+                active: ['songjeong-surfing', 'blueline-park', 'cheongsapo-village']
+            };
+            const names = {
+                healing: '🌿 오션뷰 힐링 반나절 코스',
+                night: '🌃 마린시티 야경 & 미식 코스',
+                active: '🏄‍♂️ 서핑 & 해변열차 액티브 코스'
+            };
+
+            myCourseIds = [...presets[presetType]];
+            saveCourse();
+            showToast(`${names[presetType]}가 내 일정에 적용되었습니다!`);
+            togglePlannerDrawer(true);
+        }
+
+        function moveCourseItem(index, direction) {
+            const newIndex = index + direction;
+            if (newIndex < 0 || newIndex >= myCourseIds.length) return;
+            const temp = myCourseIds[index];
+            myCourseIds[index] = myCourseIds[newIndex];
+            myCourseIds[newIndex] = temp;
+            saveCourse();
+        }
+
+        function clearPlanner() {
+            if (myCourseIds.length === 0) return;
+            myCourseIds = [];
+            saveCourse();
+            showToast('여행 코스가 모두 초기화되었습니다.');
+        }
+
+        function updatePlannerUI() {
+            const badge = document.getElementById('planner-badge');
+            const summaryCount = document.getElementById('summary-count');
+            const summaryDuration = document.getElementById('summary-duration');
+            const listEl = document.getElementById('planner-list');
+
+            badge.textContent = myCourseIds.length;
+            summaryCount.textContent = `${myCourseIds.length}곳`;
+
+            const selectedSpots = myCourseIds
+                .map(id => HAEUNDAE_SPOTS.find(s => s.id === id))
+                .filter(Boolean);
+
+            const totalHours = selectedSpots.reduce((acc, cur) => acc + cur.duration, 0);
+            summaryDuration.textContent = `${totalHours.toFixed(1)}시간`;
+
+            if (selectedSpots.length === 0) {
+                listEl.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 text-slate-400">
+                        <div class="w-16 h-16 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-3xl mb-3">
+                            🗺️
+                        </div>
+                        <p class="text-base font-bold text-slate-700 dark:text-slate-200">아직 담긴 여행 코스가 없습니다</p>
+                        <p class="text-sm mt-1.5 max-w-xs leading-relaxed">마음에 드는 해운대 명소의 '내 코스 담기' 버튼을 누르거나 상단의 추천 프리셋을 선택해보세요.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = selectedSpots.map((spot, idx) => `
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/85 border border-slate-200/80 dark:border-slate-700 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        <div class="w-8 h-8 rounded-full bg-sky-600 text-white text-sm font-black flex items-center justify-center shrink-0">
+                            ${idx + 1}
+                        </div>
+                        <div class="min-w-0">
+                            <h4 class="text-base font-extrabold truncate">${spot.icon} ${spot.title}</h4>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">${spot.bestTime} • 약 ${spot.duration}시간</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button onclick="moveCourseItem(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} aria-label="위로 이동"
+                            class="w-8 h-8 rounded-lg bg-white dark:bg-slate-700 text-slate-600 hover:text-sky-600 disabled:opacity-30 text-sm flex items-center justify-center border border-slate-200 dark:border-slate-600">
+                            <i class="fa-solid fa-chevron-up"></i>
+                        </button>
+                        <button onclick="moveCourseItem(${idx}, 1)" ${idx === selectedSpots.length - 1 ? 'disabled' : ''} aria-label="아래로 이동"
+                            class="w-8 h-8 rounded-lg bg-white dark:bg-slate-700 text-slate-600 hover:text-sky-600 disabled:opacity-30 text-sm flex items-center justify-center border border-slate-200 dark:border-slate-600">
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <button onclick="toggleSpotInCourse('${spot.id}')" aria-label="삭제"
+                            class="w-8 h-8 rounded-lg bg-rose-50 dark:bg-rose-950/50 text-rose-500 hover:bg-rose-500 hover:text-white text-sm flex items-center justify-center transition-colors ml-1">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function togglePlannerDrawer(forceOpen = null) {
+            const drawer = document.getElementById('planner-drawer');
+            const backdrop = document.getElementById('planner-backdrop');
+            const isClosed = drawer.classList.contains('translate-x-full');
+
+            if (forceOpen === true || isClosed) {
+                drawer.classList.remove('translate-x-full');
+                backdrop.classList.remove('hidden');
+            } else {
+                drawer.classList.add('translate-x-full');
+                backdrop.classList.add('hidden');
+            }
+        }
+
+        function copyItineraryToClipboard() {
+            if (myCourseIds.length === 0) {
+                showToast('복사할 여행 코스를 먼저 담아주세요!');
+                return;
+            }
+            const selectedSpots = myCourseIds
+                .map(id => HAEUNDAE_SPOTS.find(s => s.id === id))
+                .filter(Boolean);
+
+            const totalHours = selectedSpots.reduce((acc, cur) => acc + cur.duration, 0);
+            const lines = [
+                '🌊 [나만의 부산 해운대 여행 코스]',
+                `총 ${selectedSpots.length}곳 | 예상 소요 시간: 약 ${totalHours.toFixed(1)}시간`,
+                '----------------------------------',
+                ...selectedSpots.map((s, i) => `${i + 1}. ${s.icon} ${s.title} (${s.bestTime}, 약 ${s.duration}시간)\n   📍 ${s.location}`),
+                '----------------------------------',
+                'HAEUNDAE VIBE 여행 플래너에서 생성됨'
+            ];
+
+            const textArea = document.createElement('textarea');
+            textArea.value = lines.join('\n');
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showToast('📋 여행 일정이 클립보드에 복사되었습니다!');
+            } catch (err) {
+                showToast('일정 복사에 실패했습니다.');
+            }
+            document.body.removeChild(textArea);
+        }
+
+        /**
+         * 7. 명소 상세 모달 & 큰 사진 라이트박스 뷰어
+         */
+        function openDetailModal(spotId) {
+            const spot = HAEUNDAE_SPOTS.find(s => s.id === spotId);
+            if (!spot) return;
+
+            const isAdded = myCourseIds.includes(spot.id);
+            const modal = document.getElementById('detail-modal');
+            const content = document.getElementById('modal-content');
+
+            content.innerHTML = `
+                <div class="relative aspect-video w-full bg-gradient-to-br ${spot.gradient} overflow-hidden">
+                    <img src="${spot.imageUrl}" alt="${spot.title}"
+                        onerror="handleImageFallback(this, '${spot.icon}', '${spot.title}')"
+                        class="w-full h-full object-cover object-center">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-slate-950/35 pointer-events-none"></div>
+
+                    <button onclick="closeDetailModal()" aria-label="모달 닫기"
+                        class="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/50 hover:bg-black/75 flex items-center justify-center text-white text-lg transition-colors z-10 backdrop-blur-md">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+
+                    <div class="absolute bottom-4 left-6 right-6 text-white z-10">
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-sky-500/80 backdrop-blur-md mb-2">${spot.categoryLabel} • ${spot.badge}</span>
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 class="text-2xl sm:text-3xl font-black leading-tight">${spot.title}</h3>
+                            <span class="text-4xl shrink-0">${spot.icon}</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-200 mt-1 opacity-90">${spot.imageCaption}</p>
+                    </div>
+                </div>
+
+                <div class="p-6 sm:p-7 space-y-5">
+                    <div class="grid grid-cols-2 gap-3.5 text-sm">
+                        <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800">
+                            <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">추천 방문 시간</p>
+                            <p class="font-extrabold text-base text-slate-900 dark:text-slate-100 mt-0.5">${spot.bestTime}</p>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800">
+                            <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">권장 체류 시간</p>
+                            <p class="font-extrabold text-base text-slate-900 dark:text-slate-100 mt-0.5">약 ${spot.duration}시간</p>
+                        </div>
+                    </div>
+
+                    <p class="text-base sm:text-lg text-slate-700 dark:text-slate-200 leading-relaxed">
+                        ${spot.description}
+                    </p>
+
+                    <div class="p-4 rounded-2xl bg-sky-50 dark:bg-slate-800/90 border border-sky-100 dark:border-slate-700 space-y-2 text-sm">
+                        <p class="font-extrabold text-sky-700 dark:text-sky-400">✨ 로컬 추천 포인트</p>
+                        <p class="text-slate-700 dark:text-slate-200 leading-relaxed">${spot.highlight}</p>
+                        <p class="text-slate-500 dark:text-slate-400 pt-1 font-medium"><i class="fa-solid fa-location-dot mr-1.5 text-rose-500"></i>${spot.location}</p>
+                    </div>
+
+                    <div class="flex gap-3 pt-1">
+                        <button onclick="closeDetailModal()" class="w-1/3 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold text-sm sm:text-base transition-colors">
+                            닫기
+                        </button>
+                        <button onclick="toggleSpotInCourse('${spot.id}'); closeDetailModal();" class="w-2/3 py-3.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-sky-600/25 transition-colors">
+                            ${isAdded ? '내 코스에서 제거하기' : '+ 내 여행 코스에 담기'}
+                        </button>
+                    </div>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDetailModal() {
+            const modal = document.getElementById('detail-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        /**
+         * 8. 맞춤 해운대 추천 코스 짜기 (Smart Route Builder) 로직
+         */
+        const wizardState = {
+            companion: 'couple',
+            time: 'day',
+            theme: 'ocean'
+        };
+
+        function openCourseWizardModal() {
+            const modal = document.getElementById('wizard-modal');
+            renderWizardPreview();
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCourseWizardModal() {
+            const modal = document.getElementById('wizard-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function selectWizardOption(type, value) {
+            wizardState[type] = value;
+            document.querySelectorAll(`.wizard-opt-${type}`).forEach(btn => {
+                if (btn.dataset.val === value) {
+                    btn.className = `wizard-opt-${type} active p-3 rounded-2xl border-2 border-sky-500 bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300 font-bold text-sm text-center transition-all`;
+                } else {
+                    btn.className = `wizard-opt-${type} p-3 rounded-2xl border-2 border-slate-200 dark:border-slate-700 font-bold text-sm text-center hover:border-sky-400 transition-all`;
+                }
+            });
+            renderWizardPreview();
+        }
+
+        function generateRecommendedCourseIds() {
+            const { companion, time, theme } = wizardState;
+            let route = [];
+
+            // 시간대별 출발 동선 및 동행/테마 조합 알고리즘
+            if (time === 'day') {
+                if (theme === 'ocean') route = ['haeundae-beach', 'blueline-park', 'songjeong-surfing'];
+                else if (theme === 'food') route = ['dongbaek-island', 'haeundae-beach', 'traditional-market'];
+                else if (theme === 'walk') route = ['dongbaek-island', 'haeundae-beach', 'dalmaji-hill'];
+                else route = ['haeundae-beach', 'busan-x-the-sky', 'blueline-park'];
+            } else if (time === 'sunset') {
+                if (theme === 'night') route = ['busan-x-the-sky', 'dalmaji-hill', 'marine-city'];
+                else if (theme === 'food') route = ['blueline-park', 'cheongsapo-village', 'marine-city'];
+                else if (theme === 'walk') route = ['dongbaek-island', 'busan-x-the-sky', 'marine-city'];
+                else route = ['blueline-park', 'cheongsapo-village', 'marine-city'];
+            } else {
+                // 하루 알찬 풀코스 (동선 최적화: 서쪽 동백섬/마린시티 -> 해운대 중심 -> 미포/달맞이 -> 청사포 -> 송정)
+                if (companion === 'family') {
+                    route = ['dongbaek-island', 'haeundae-beach', 'traditional-market', 'blueline-park', 'busan-x-the-sky'];
+                } else if (companion === 'friends') {
+                    route = ['songjeong-surfing', 'cheongsapo-village', 'blueline-park', 'traditional-market', 'marine-city'];
+                } else if (companion === 'solo') {
+                    route = ['dongbaek-island', 'dalmaji-hill', 'blueline-park', 'busan-x-the-sky', 'marine-city'];
+                } else {
+                    route = ['haeundae-beach', 'blueline-park', 'cheongsapo-village', 'busan-x-the-sky', 'marine-city'];
+                }
+            }
+            return route;
+        }
+
+        function renderWizardPreview() {
+            const previewBox = document.getElementById('wizard-preview-box');
+            const ids = generateRecommendedCourseIds();
+            const spots = ids.map(id => HAEUNDAE_SPOTS.find(s => s.id === id)).filter(Boolean);
+            const totalHours = spots.reduce((sum, s) => sum + s.duration, 0);
+
+            const startHourMap = { day: 10, sunset: 16, fullday: 10 };
+            let currentHour = startHourMap[wizardState.time] || 10;
+
+            const timelineHtml = spots.map((spot, idx) => {
+                const hourStr = `${String(Math.floor(currentHour)).padStart(2, '0')}:${currentHour % 1 === 0.5 ? '30' : '00'}`;
+                currentHour += spot.duration;
+                return `
+                    <div class="flex items-center justify-between gap-2 text-sm bg-white dark:bg-slate-900 p-2.5 rounded-xl border border-slate-200/70 dark:border-slate-700">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="px-2 py-0.5 rounded-md bg-sky-100 dark:bg-sky-900/60 text-sky-700 dark:text-sky-300 font-extrabold text-xs shrink-0">${hourStr}</span>
+                            <span class="font-bold truncate">${spot.icon} ${spot.title}</span>
+                        </div>
+                        <span class="text-xs text-slate-500 dark:text-slate-400 shrink-0">약 ${spot.duration}시간</span>
+                    </div>
+                `;
+            }).join('');
+
+            previewBox.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <span class="text-sm font-extrabold text-sky-700 dark:text-sky-300">✨ 자동 설계된 최적 동선 (${spots.length}곳)</span>
+                    <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-teal-100 dark:bg-teal-900/50 text-teal-700 dark:text-teal-300">총 약 ${totalHours.toFixed(1)}시간 소요</span>
+                </div>
+                <div class="space-y-2">
+                    ${timelineHtml}
+                </div>
+            `;
+        }
+
+        function applyWizardCourse() {
+            const ids = generateRecommendedCourseIds();
+            myCourseIds = [...ids];
+            saveCourse();
+            closeCourseWizardModal();
+            showToast('✨ 나만의 맞춤 해운대 추천 코스가 일정에 담겼습니다!');
+            togglePlannerDrawer(true);
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'px-5 py-3 rounded-full bg-slate-900/95 dark:bg-white/95 text-white dark:text-slate-900 text-sm font-bold shadow-xl backdrop-blur-md transition-all duration-300 transform translate-y-2 opacity-0';
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 2600);
+        }
+
+        // 스카이캡슐 미니 애니메이션 루프
+        function startCapsuleAnimation() {
+            const capsule = document.getElementById('capsule-progress');
+            if (!capsule) return;
+            let pos = 0;
+            let dir = 1;
+            setInterval(() => {
+                pos += dir * 18;
+                if (pos >= 75) dir = -1;
+                if (pos <= 0) dir = 1;
+                capsule.style.transform = `translateX(${pos}%)`;
+            }, 1200);
+        }
+
+        // 초기화
+        window.addEventListener('DOMContentLoaded', () => {
+            applyFontSizeState();
+            initWaveCanvas();
+            renderSpots();
+            updatePlannerUI();
+            startCapsuleAnimation();
+        });
+    </script>
+</body>
+</html>
